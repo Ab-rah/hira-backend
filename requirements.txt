@@ -6,3 +6,5 @@ numpy
 scikit-learn
 word2number
 requests
+python-jose
+
