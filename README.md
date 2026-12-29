@@ -4,6 +4,8 @@ A FastAPI service that answers natural-language questions about a candidate/empl
 
 > Web UI: [hira-ui](https://github.com/Ab-rah/hira-ui) · Live demo: https://hira-ui-uyng.vercel.app
 
+[Project guide and source map](./project.md)
+
 ## Features
 
 - **Natural-language chat** (`POST /chat`, JWT-protected) over employee profiles: skills, experience, projects, availability.
@@ -16,7 +18,7 @@ A FastAPI service that answers natural-language questions about a candidate/empl
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     UI[Chat UI] -->|JWT| API[FastAPI]
     API --> RAG[RAG engine]
     RAG --> CG[Constraint extraction<br/>+ domain guard]
@@ -25,6 +27,20 @@ flowchart LR
     RAG --> LLM[Ollama · llama3:instruct]
     LLM --> API
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Authenticate with a test account"]) --> B["Choose a talent search route"]
+    B --> C{"Structured filters?"}
+    C -->|Yes| D["Query employee attributes"]
+    C -->|No| E["Retrieve FAISS context for chat"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Use synthetic profiles with distinct skills. Compare the IDs from a structured skill search with the evidence behind a chat answer. Rebuild stale indexes before evaluating model quality.
 
 ## Tech stack
 
