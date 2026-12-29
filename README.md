@@ -2,6 +2,8 @@
 
 A FastAPI service that answers natural-language questions about a candidate/employee dataset — *"Find Python developers with 5+ years of experience"* — by combining semantic retrieval with structured constraint filtering, then generating a readable answer with a local LLM.
 
+> Web UI: [hira-ui](https://github.com/Ab-rah/hira-ui) · Live demo: https://hira-ui-uyng.vercel.app
+
 ## Features
 
 - **Natural-language chat** (`POST /chat`, JWT-protected) over employee profiles: skills, experience, projects, availability.
