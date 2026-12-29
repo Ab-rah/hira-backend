@@ -1,0 +1,10 @@
+flowchart TD
+    A["Employee JSON"] --> B["MiniLM embeddings and FAISS index"]
+    C["Next.js client"] --> D["FastAPI and JWT"]
+    D --> E["Chat domain guard and constraints"]
+    D --> F["Structured employee search"]
+    A --> F
+    B --> G["Nearest profiles"]
+    E --> G
+    G --> H["Apply candidate filters"]
+    H --> I["Ollama or template fallback"]

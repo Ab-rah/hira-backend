@@ -1,3 +1,9 @@
+# hira-backend · Earlier notes
+
+[Current architecture, setup and workflow](./README.md) · [Project guide](./project.md)
+
+The original notes below are retained for context. Current routes and setup are documented in the linked guide.
+
 # HIRA Chatbot
 
 An intelligent HR assistant that uses Retrieval-Augmented Generation (RAG) to find employees using natural language queries. The system combines semantic search with structured filtering to provide accurate employee recommendations.

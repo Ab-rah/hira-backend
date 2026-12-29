@@ -6,6 +6,12 @@ A FastAPI service that answers natural-language questions about a candidate/empl
 
 [Project guide and source map](./project.md)
 
+## Implementation notes
+
+The chat method takes up to five FAISS neighbours by default and filters that set. A qualifying profile ranked sixth will be absent. Compare structured search before concluding there are no matches. The method named `_generate_gpt_response` actually calls the local Ollama generate endpoint and has a template fallback.
+
+[Inspect rag.py](./rag.py)
+
 ## Features
 
 - **Natural-language chat** (`POST /chat`, JWT-protected) over employee profiles: skills, experience, projects, availability.
@@ -17,28 +23,15 @@ A FastAPI service that answers natural-language questions about a candidate/empl
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    UI[Chat UI] -->|JWT| API[FastAPI]
-    API --> RAG[RAG engine]
-    RAG --> CG[Constraint extraction<br/>+ domain guard]
-    RAG --> FAISS[(FAISS index<br/>MiniLM embeddings)]
-    FAISS --> DATA[(employees.json)]
-    RAG --> LLM[Ollama · llama3:instruct]
-    LLM --> API
-```
+![hira-backend — Architecture](docs/diagrams/readme-1.png)
+
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
 ## Workflow and verification
 
-```mermaid
-flowchart TD
-    A(["Authenticate with a test account"]) --> B["Choose a talent search route"]
-    B --> C{"Structured filters?"}
-    C -->|Yes| D["Query employee attributes"]
-    C -->|No| E["Retrieve FAISS context for chat"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+![hira-backend — Workflow and verification](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Use synthetic profiles with distinct skills. Compare the IDs from a structured skill search with the evidence behind a chat answer. Rebuild stale indexes before evaluating model quality.
 
@@ -75,13 +68,15 @@ data/       employees.json / users.json (local datasets)
 ## Key decisions & limitations
 
 - **Local-first AI**: embeddings and generation run on your own machine — privacy and zero API cost, traded against hardware requirements (the LLM needs several GB of RAM).
-- **Retrieval + rules, not LLM-only**: hard constraints (experience, availability) are enforced in code so answers can't hallucinate past them.
+- **Retrieval + rules, not LLM-only**: hard constraints (experience, availability) are enforced in code before generation. Verify the generated response against the selected records.
 - The dataset is a flat JSON file loaded at startup — right-sized for a demo/internal tool, not a multi-tenant HR system. Treat any real employee data accordingly and keep it out of version control.
 
 
 ---
 
-## Detailed documentation
+## Original design notes
+
+The following notes include illustrative interactions and an earlier client setup. Use [the API implementation](main.py) for current endpoint signatures and [the separate UI](https://github.com/Ab-rah/hira-ui) for browser setup.
 
 # HIRA Chatbot
 
